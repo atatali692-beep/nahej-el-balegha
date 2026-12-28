@@ -5,12 +5,21 @@ import {HIKMA_SPREADS} from './volumes/hikmas.ts';
 import {HIKMA_041_060_SPREADS} from './volumes/hikmas-041-060.ts';
 import {HIKMA_061_080_SPREADS} from './volumes/hikmas-061-080.ts';
 import {HIKMA_081_100_SPREADS} from './volumes/hikmas-081-100.ts';
+import {HIKMA_101_120_SPREADS} from './volumes/hikmas-101-120.ts';
+import {HIKMA_121_140_SPREADS} from './volumes/hikmas-121-140.ts';
+import {HIKMA_141_160_SPREADS} from './volumes/hikmas-141-160.ts';
+import {HIKMA_161_180_SPREADS} from './volumes/hikmas-161-180.ts';
+import {HIKMA_181_200_SPREADS} from './volumes/hikmas-181-200.ts';
+import {HIKMA_201_220_SPREADS} from './volumes/hikmas-201-220.ts';
+import {HIKMA_221_240_SPREADS} from './volumes/hikmas-221-240.ts';
+import {HIKMA_241_260_SPREADS} from './volumes/hikmas-241-260.ts';
+import {HIKMA_261_280_SPREADS} from './volumes/hikmas-261-280.ts';
 import {KHUTBA_SPREADS} from './volumes/khutbas.ts';
 import {KITAB_SPREADS} from './volumes/kitabs.ts';
 import {EDITION_META} from './volumes/meta.ts';
 
 export {EDITION_META};
-export const EDITION_VERSION = 'v0.9 — دفعة التأسيس (اكتمال الحِكم ١–١٠٠ بالكامل)';
+export const EDITION_VERSION = 'v0.18 — النصف الثاني (اكتمال الحِكم ١–٢٨٠ بالكامل)';
 
 /**
  * Pure TypeScript master book assembler (zero image imports so server.ts can safely
@@ -25,7 +34,18 @@ const ORDERED_HIKMA_SPREADS: BookSpread[] = [
   ...HIKMA_041_060_SPREADS,
   ...HIKMA_061_080_SPREADS,
   ...HIKMA_081_100_SPREADS,
-  ...HIKMA_SPREADS.filter((s) => (s.refNumber ?? 0) > 100),
+  ...HIKMA_101_120_SPREADS,
+  ...HIKMA_121_140_SPREADS,
+  ...HIKMA_141_160_SPREADS.filter((s) => (s.refNumber ?? 0) < 147),
+  ...HIKMA_SPREADS.filter((s) => (s.refNumber ?? 0) === 147),
+  ...HIKMA_141_160_SPREADS.filter((s) => (s.refNumber ?? 0) > 147),
+  ...HIKMA_161_180_SPREADS,
+  ...HIKMA_181_200_SPREADS,
+  ...HIKMA_201_220_SPREADS,
+  ...HIKMA_221_240_SPREADS,
+  ...HIKMA_241_260_SPREADS,
+  ...HIKMA_261_280_SPREADS,
+  ...HIKMA_SPREADS.filter((s) => (s.refNumber ?? 0) > 280),
 ];
 
 const RAW_ORDERED_SPREADS: BookSpread[] = [
