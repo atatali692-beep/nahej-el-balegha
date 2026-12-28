@@ -1,0 +1,340 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-classical: "Amiri", "Traditional Arabic", "Scheherazade New", Georgia, serif;
+  --font-modern: "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif;
+
+  --color-emerald-leather: #0E3125;
+  --color-emerald-deep: #071D15;
+  --color-gold-foil: #C5A059;
+  --color-gold-bright: #DEC07D;
+  --color-gold-muted: #9A7B3E;
+  --color-paper-ivory: #F8F4EC;
+  --color-paper-aged: #EFE7D8;
+  --color-paper-edge: #DED2BC;
+  --color-ink-charcoal: #1E1A16;
+  --color-ink-muted: #5C5246;
+  --color-night-paper: #171512;
+  --color-night-paper-soft: #1E1B17;
+  --color-night-ink: #EAE2D3;
+  --color-night-muted: #A99E8D;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-modern);
+    scroll-behavior: smooth;
+    overscroll-behavior-x: none;
+  }
+
+  body {
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+  }
+}
+
+.font-classical {
+  font-family: var(--font-classical);
+}
+
+.font-modern {
+  font-family: var(--font-modern);
+}
+
+/* Heirloom book 3D perspective stage */
+.book-stage {
+  perspective: 2400px;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.book-stage.is-opening {
+  transform: translateX(-18%) scale(0.96);
+}
+
+@media (max-width: 640px) {
+  .book-stage.is-opening {
+    transform: translateX(-6%) scale(0.9);
+  }
+}
+
+.book-cover-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  transform-origin: right center;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.book-cover-panel.is-opening {
+  transform: rotateY(148deg);
+}
+
+.book-face-front,
+.book-face-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.book-face-front {
+  transform: translateZ(2px);
+  z-index: 2;
+}
+
+.book-face-back {
+  transform: rotateY(180deg) translateZ(2px);
+  z-index: 1;
+}
+
+/* Authentic hot-foil gold stamp matching antique leather tooling */
+.gold-foil-stamped {
+  color: #e6c980;
+  text-shadow:
+    0 -1px 0 rgba(0, 0, 0, 0.88),
+    0 1px 0 rgba(255, 236, 180, 0.34),
+    0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+.gold-foil-sub {
+  color: #d6b669;
+  text-shadow:
+    0 -1px 0 rgba(0, 0, 0, 0.82),
+    0 1px 0 rgba(255, 232, 170, 0.25);
+}
+
+/* Recessed central leather cartouche blended naturally onto the cover */
+.cover-cartouche {
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    rgba(9, 34, 25, 0.72) 0%,
+    rgba(6, 24, 18, 0.82) 100%
+  );
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.62),
+    inset 0 0 0 1px rgba(197, 160, 89, 0.55),
+    0 1px 0 rgba(255, 224, 150, 0.14);
+}
+
+/* Realistic ivory archival paper with soft curved-leaf spine lighting */
+.paper-leaf-right {
+  background-color: #f8f4ec;
+  background-image:
+    linear-gradient(
+      to left,
+      rgba(56, 42, 24, 0.18) 0%,
+      rgba(56, 42, 24, 0.08) 4%,
+      rgba(255, 252, 246, 0.32) 12%,
+      rgba(248, 244, 236, 0) 32%,
+      rgba(74, 58, 36, 0.04) 94%,
+      rgba(56, 42, 24, 0.1) 100%
+    );
+}
+
+.dark .paper-leaf-right {
+  background-color: #181512;
+  background-image:
+    linear-gradient(
+      to left,
+      rgba(0, 0, 0, 0.68) 0%,
+      rgba(0, 0, 0, 0.28) 5%,
+      rgba(255, 245, 225, 0.025) 18%,
+      rgba(0, 0, 0, 0) 55%,
+      rgba(0, 0, 0, 0.25) 100%
+    );
+}
+
+.paper-leaf-left {
+  background-color: #f8f4ec;
+  background-image:
+    linear-gradient(
+      to right,
+      rgba(56, 42, 24, 0.18) 0%,
+      rgba(56, 42, 24, 0.08) 4%,
+      rgba(255, 252, 246, 0.32) 12%,
+      rgba(248, 244, 236, 0) 32%,
+      rgba(74, 58, 36, 0.04) 94%,
+      rgba(56, 42, 24, 0.1) 100%
+    );
+}
+
+.dark .paper-leaf-left {
+  background-color: #181512;
+  background-image:
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.68) 0%,
+      rgba(0, 0, 0, 0.28) 5%,
+      rgba(255, 245, 225, 0.025) 18%,
+      rgba(0, 0, 0, 0) 55%,
+      rgba(0, 0, 0, 0.25) 100%
+    );
+}
+
+/* Visible thick layered page stacks along both outer edges of the open book */
+.page-stack-right {
+  background: repeating-linear-gradient(
+    to left,
+    #f5efe1 0px,
+    #f5efe1 1.5px,
+    #ccbda2 2.2px,
+    #e9dec9 3.4px
+  );
+  box-shadow: inset 2px 0 4px rgba(0, 0, 0, 0.18);
+}
+
+.dark .page-stack-right {
+  background: repeating-linear-gradient(
+    to left,
+    #2a251e 0px,
+    #2a251e 1.5px,
+    #110f0c 2.2px,
+    #201c17 3.4px
+  );
+  box-shadow: inset 2px 0 4px rgba(0, 0, 0, 0.65);
+}
+
+.page-stack-left {
+  background: repeating-linear-gradient(
+    to right,
+    #f5efe1 0px,
+    #f5efe1 1.5px,
+    #ccbda2 2.2px,
+    #e9dec9 3.4px
+  );
+  box-shadow: inset -2px 0 4px rgba(0, 0, 0, 0.18);
+}
+
+.dark .page-stack-left {
+  background: repeating-linear-gradient(
+    to right,
+    #2a251e 0px,
+    #2a251e 1.5px,
+    #110f0c 2.2px,
+    #201c17 3.4px
+  );
+  box-shadow: inset -2px 0 4px rgba(0, 0, 0, 0.65);
+}
+
+/* Gilded page edges on the closed hardcover */
+.gilded-page-edge {
+  background: repeating-linear-gradient(
+    to right,
+    #c5a258 0px,
+    #ebd59c 1.6px,
+    #8d6d2b 2.7px,
+    #cfb26b 4.2px
+  );
+}
+
+/* Woven emerald-and-gold headband (شيرازة الكتاب) at top/bottom of open spine */
+.spine-headband {
+  background: repeating-linear-gradient(
+    to right,
+    #0e3125 0px,
+    #0e3125 3px,
+    #c5a059 3px,
+    #c5a059 5px
+  );
+}
+
+/* Difficult classical word subtle dotted gold underline */
+.gloss-word-underline {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: rgba(154, 123, 62, 0.72);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+  transition: background-color 180ms ease, text-decoration-color 180ms ease;
+}
+
+.gloss-word-underline:hover,
+.gloss-word-underline.is-active {
+  background-color: rgba(197, 160, 89, 0.24);
+  text-decoration-color: #9A7B3E;
+  text-decoration-style: solid;
+}
+
+.dark .gloss-word-underline {
+  text-decoration-color: rgba(197, 160, 89, 0.55);
+}
+
+.dark .gloss-word-underline:hover,
+.dark .gloss-word-underline.is-active {
+  background-color: rgba(197, 160, 89, 0.25);
+  text-decoration-color: #DEC07D;
+}
+
+/* Smooth book-leaf turning motion (never shrinks or clips the leather binding) */
+@keyframes leafTurnNext {
+  from {
+    opacity: 0.35;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes leafTurnPrev {
+  from {
+    opacity: 0.35;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-leaf-next {
+  animation: leafTurnNext 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-leaf-prev {
+  animation: leafTurnPrev 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Silk ribbon bookmark */
+.silk-ribbon {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  background: linear-gradient(180deg, #8F2525 0%, #6D1919 65%, #4A0F0F 100%);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Calm archival scrollbar strictly inside long paper columns */
+.book-scroll {
+  touch-action: pan-x pan-y pinch-zoom;
+  overscroll-behavior-y: contain;
+  overscroll-behavior-x: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.book-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.book-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.book-scroll::-webkit-scrollbar-thumb {
+  background: rgba(154, 123, 62, 0.28);
+  border-radius: 9999px;
+}
+
+.book-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(154, 123, 62, 0.52);
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .book-stage,
+  .book-cover-panel,
+  .animate-leaf-next,
+  .animate-leaf-prev {
+    transition: none !important;
+    animation: none !important;
+  }
+}
