@@ -14,12 +14,14 @@ import {HIKMA_201_220_SPREADS} from './volumes/hikmas-201-220.ts';
 import {HIKMA_221_240_SPREADS} from './volumes/hikmas-221-240.ts';
 import {HIKMA_241_260_SPREADS} from './volumes/hikmas-241-260.ts';
 import {HIKMA_261_280_SPREADS} from './volumes/hikmas-261-280.ts';
+import {HIKMA_281_300_SPREADS} from './volumes/hikmas-281-300.ts';
+import {HIKMA_301_320_SPREADS} from './volumes/hikmas-301-320.ts';
 import {KHUTBA_SPREADS} from './volumes/khutbas.ts';
 import {KITAB_SPREADS} from './volumes/kitabs.ts';
 import {EDITION_META} from './volumes/meta.ts';
 
 export {EDITION_META};
-export const EDITION_VERSION = 'v0.18 — النصف الثاني (اكتمال الحِكم ١–٢٨٠ بالكامل)';
+export const EDITION_VERSION = 'v0.20 — الثلث الأخير (اكتمال الحِكم ١–٣٢٠ بالكامل)';
 
 /**
  * Pure TypeScript master book assembler (zero image imports so server.ts can safely
@@ -45,7 +47,9 @@ const ORDERED_HIKMA_SPREADS: BookSpread[] = [
   ...HIKMA_221_240_SPREADS,
   ...HIKMA_241_260_SPREADS,
   ...HIKMA_261_280_SPREADS,
-  ...HIKMA_SPREADS.filter((s) => (s.refNumber ?? 0) > 280),
+  ...HIKMA_281_300_SPREADS,
+  ...HIKMA_301_320_SPREADS,
+  ...HIKMA_SPREADS.filter((s) => (s.refNumber ?? 0) > 320),
 ];
 
 const RAW_ORDERED_SPREADS: BookSpread[] = [

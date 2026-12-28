@@ -256,7 +256,7 @@ export const MASTER_CATALOG: MasterChapterUnit[] = [
     subhiPages: 'ص ٤٨٧ — ٥٢٨',
     description:
       'تتقدّمها حكمة كميل بن زياد الجامعة (ح ١٤٧: القلوب أوعية)، وقيم التواضع والصفح وآفات اللسان.',
-    status: 'partial',
+    status: 'ready',
     entryCount: 200,
     liveEntries: [
       {label: 'الحِكم ١٠١ — ١٠٣: قضاء الحوائج وانقلاب الموازين والإزار المرقوع', slug: 'hikma/101', refPage: '٤٨٦ — ٤٨٧'},
@@ -309,6 +309,11 @@ export const MASTER_CATALOG: MasterChapterUnit[] = [
       {label: 'الحِكم ٢٧٠ — ٢٧٢: حُلي الكعبة والأموال الأربعة والمداحض', slug: 'hikma/270', refPage: '٥١٢ — ٥١٣'},
       {label: 'الحِكم ٢٧٣ — ٢٧٥: يقين الرزق والعمل بالعلم وآفات الطمع', slug: 'hikma/273', refPage: '٥١٣ — ٥١٤'},
       {label: 'الحِكم ٢٧٦ — ٢٨٠: الاستعاذة من الرياء والمداومة والفرائض', slug: 'hikma/276', refPage: '٥١٤ — ٥١٥'},
+      {label: 'الحِكم ٢٨١ — ٢٨٥: الرويّة والعقل وحجاب الغفلة والتسويف', slug: 'hikma/281', refPage: '٥١٥ — ٥١٦'},
+      {label: 'الحِكم ٢٨٦ — ٢٨٨: تقلّب الدهر وسرّ القدر وحظر العلم', slug: 'hikma/286', refPage: '٥١٦ — ٥١٧'},
+      {label: 'الحِكم ٢٨٩ — ٢٩٠: صفة الأخ في الله وشكر النِّعم', slug: 'hikma/289', refPage: '٥١٧ — ٥١٨'},
+      {label: 'الحِكم ٢٩١ — ٢٩٥: تعزية الأشعث ورثاء النبي وميزان الأصدقاء', slug: 'hikma/291', refPage: '٥١٨ — ٥١٩'},
+      {label: 'الحِكم ٢٩٦ — ٣٠٠: الاعتبار والخصومة وقدرة الله في الحساب', slug: 'hikma/296', refPage: '٥١٩ — ٥٢٠'},
     ],
   },
   {
@@ -319,8 +324,14 @@ export const MASTER_CATALOG: MasterChapterUnit[] = [
     subhiPages: 'ص ٥٢٩ — ٥٦٢',
     description:
       'الختام الجامع للحكم المقتضبة والمواعظ التربوية وتوازن الدنيا والآخرة في حياة المسلم.',
-    status: 'planned',
+    status: 'partial',
     entryCount: 180,
+    liveEntries: [
+      {label: 'الحِكم ٣٠١ — ٣٠٥: ترجمان العقل وحاجة المعافى وعفّة الغيور', slug: 'hikma/301', refPage: '٥٢٠ — ٥٢١'},
+      {label: 'الحِكم ٣٠٦ — ٣١٠: الأجل الحارس والثُّكل وفراسة المؤمنين', slug: 'hikma/306', refPage: '٥٢١ — ٥٢٢'},
+      {label: 'الحِكم ٣١١ — ٣١٥: إقبال القلوب ونبأ القرآن وآداب الخطّ', slug: 'hikma/311', refPage: '٥٢٢ — ٥٢٣'},
+      {label: 'الحِكم ٣١٦ — ٣٢٠: جواب اليهودي والاستعاذة من الفقر وأدب السؤال', slug: 'hikma/316', refPage: '٥٢٣ — ٥٢٤'},
+    ],
   },
   {
     id: 'ghaybiyyat-curated',
